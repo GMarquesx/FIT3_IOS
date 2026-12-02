@@ -1,11 +1,14 @@
 # Capturas e logs: tem numero de serie da pulseira e conteudo de notificacoes
-logs/
+/logs/
 android/capturas/
 android/platform-tools/
 *.jsonl
 *.pklg
 btsnoop*.log
 bugreport*.zip
+
+# Logs revisados (sem endereco, serie, TWID ou notificacoes pessoais) podem ir para o repo
+!docs/logs/
 
 # Python
 __pycache__/

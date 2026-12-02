@@ -13,7 +13,7 @@
 ## ✅ Notificação enviada pelo PC (sessão 3)
 - Canal 07, cmd **0x80**. Campos conhecidos: id em texto (5 dígitos), **02 = horário em ms (8 B LE)**,
   **03 = título** (1 B de tamanho), **04 = texto** (2 B LE), **0E = nome do app**, 09 = `APP_ICON_<id>`.
-- Testado: "Ana" / "Tô chegando!! 🏃💨 Me espera 😄" → apareceu com acento certo.
+- Testado com remetente e texto com acentos e emojis → apareceu com acento certo.
 - Emojis: 😄 em cores; 🏃 e 💨 em versão monocromática (a fonte da pulseira tem um conjunto limitado de emojis coloridos).
 - Ícone: sem o ícone enviado, a pulseira usa um ícone genérico de mensagem.
 - Implementado em `fit3_sniffer_v8.py notificar --de ... --texto ... --app ...`.

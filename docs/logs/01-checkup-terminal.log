@@ -1,0 +1,117 @@
+# Initial check-up: the first two commands run against the band (Windows PowerShell, 19 Nov 2026)
+# The GATT table shows a vendor service 0x1A1A (SAP) with a notify and a write characteristic.
+# Nothing can be read yet: the band drops the link because it is not paired with the PC.
+
+
+PS C:\Users\<user>\Documents\revEngFIT3> python fit3_sniffer.py explore --pair
+[..] procurando pulseira com 'Fit3' no nome (20 s) ...
+[ok] encontrada: Galaxy Fit3 (466A)  74:19:0A:XX:XX:XX
+[17:36:04] conectado: Galaxy Fit3 (466A) 74:19:0A:XX:XX:XX  MTU=512
+[17:36:05] pair() falhou: Could not pair with device: FAILED
+[17:36:05] SERVICO 00001800-0000-1000-8000-00805f9b34fb (Generic Access Profile)
+[17:36:05]    CHAR 00002a00  00002a00-0000-1000-8000-00805f9b34fb handle=2 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR 00002a01  00002a01-0000-1000-8000-00805f9b34fb handle=4 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR 00002aa6  00002aa6-0000-1000-8000-00805f9b34fb handle=6 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05] SERVICO 00001801-0000-1000-8000-00805f9b34fb (Generic Attribute Profile)
+[17:36:05]    CHAR 00002a05  00002a05-0000-1000-8000-00805f9b34fb handle=13 props=indicate
+[17:36:05]        DESC 00002902-0000-1000-8000-00805f9b34fb handle=15
+[17:36:05]    CHAR 00002b29  00002b29-0000-1000-8000-00805f9b34fb handle=16 props=read,write
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR 00002b3a  00002b3a-0000-1000-8000-00805f9b34fb handle=18 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05] SERVICO 0000180a-0000-1000-8000-00805f9b34fb (Device Information)
+[17:36:05]    CHAR MANUF     00002a29-0000-1000-8000-00805f9b34fb handle=21 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR MODEL     00002a24-0000-1000-8000-00805f9b34fb handle=23 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR SERIAL    00002a25-0000-1000-8000-00805f9b34fb handle=25 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR HW_REV    00002a27-0000-1000-8000-00805f9b34fb handle=27 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR FW_REV    00002a26-0000-1000-8000-00805f9b34fb handle=29 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR SW_REV    00002a28-0000-1000-8000-00805f9b34fb handle=31 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR SYS_ID    00002a23-0000-1000-8000-00805f9b34fb handle=33 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR REG_CERT  00002a2a-0000-1000-8000-00805f9b34fb handle=35 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR PNP_ID    00002a50-0000-1000-8000-00805f9b34fb handle=37 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05] SERVICO 0000180d-0000-1000-8000-00805f9b34fb (Heart Rate)
+[17:36:05]    CHAR HR_MEAS   00002a37-0000-1000-8000-00805f9b34fb handle=40 props=notify
+[17:36:05]        DESC 00002902-0000-1000-8000-00805f9b34fb handle=42
+[17:36:05]    CHAR HR_LOC    00002a38-0000-1000-8000-00805f9b34fb handle=43 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR HR_CTRL   00002a39-0000-1000-8000-00805f9b34fb handle=45 props=write
+[17:36:05] SERVICO 00001a1a-0000-1000-8000-00805f9b34fb (Vendor specific)  <== canal SAP
+[17:36:05]    CHAR SAP_797A  797ae4e9-2e58-4fe8-b48d-b5c79599fb9b handle=48 props=read,notify
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]        DESC 00002902-0000-1000-8000-00805f9b34fb handle=50
+[17:36:05]    CHAR SAP_63E3  63e30bad-4206-4596-839f-e47cbf7a4b5d handle=51 props=write,write-without-response
+[17:36:05] SERVICO 0000fd69-0000-1000-8000-00805f9b34fb (Vendor specific)
+[17:36:05]    CHAR 4af351bb  4af351bb-d6f7-4612-a8e3-8dce6ca13e7b handle=54 props=read,write,indicate
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]        DESC 00002902-0000-1000-8000-00805f9b34fb handle=56
+[17:36:05]    CHAR 853bd048  853bd048-b043-4dcd-b073-de49569e1194 handle=57 props=read,write,indicate
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]        DESC 00002902-0000-1000-8000-00805f9b34fb handle=59
+[17:36:05]    CHAR 66aeea2f  66aeea2f-1edf-445b-bcfb-7ef330268073 handle=60 props=read,write,indicate
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]        DESC 00002902-0000-1000-8000-00805f9b34fb handle=62
+[17:36:05] SERVICO eedd5e73-6aa8-4673-8219-398a489da87c (Unknown)
+[17:36:05]    CHAR 50f98bfd  50f98bfd-158c-4efa-add4-0a70c2f5df5d handle=64 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR a12be31c  a12be31c-5b38-4773-9b9d-3d5735233a7c handle=66 props=read
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]    CHAR 4ebe81f6  4ebe81f6-b952-465e-9ece-5ca39d4e8955 handle=68 props=write
+[17:36:05] SERVICO 1b7e8251-2877-41c3-b46e-cf057c562023 (Unknown)
+[17:36:05]    CHAR 8ac32d3f  8ac32d3f-5cb9-4d44-bec2-ee689169f626 handle=71 props=read,write,notify,write-without-response
+[17:36:05]        leitura falhou: Not connected
+[17:36:05]        DESC 00002902-0000-1000-8000-00805f9b34fb handle=73
+
+[log] pronto. Me manda o arquivo: C:\Users\<user>\Documents\revEngFIT3\logs\fit3_explore_20261119_173602.jsonl
+PS C:\Users\<user>\Documents\revEngFIT3> python fit3_sniffer.py listen --init --pair
+[..] procurando pulseira com 'Fit3' no nome (20 s) ...
+[ok] encontrada: Galaxy Fit3 (466A)  74:19:0A:XX:XX:XX
+[17:36:12] conectado: Galaxy Fit3 (466A) 74:19:0A:XX:XX:XX  MTU=512
+[17:36:12] desconectada
+[17:36:12] pair() falhou: Could not pair with device: FAILED
+[17:36:12] falha ao inscrever em 00002a05: Not connected
+[17:36:12] falha ao inscrever em HR_MEAS: Not connected
+[17:36:12] falha ao inscrever em SAP_797A: Not connected
+[17:36:12] falha ao inscrever em 4af351bb: Not connected
+[17:36:12] falha ao inscrever em 853bd048: Not connected
+[17:36:12] falha ao inscrever em 66aeea2f: Not connected
+[17:36:12] falha ao inscrever em 8ac32d3f: Not connected
+[17:36:12] caracteristica de escrita SAP: SAP_63E3 (write,write-without-response)
+Traceback (most recent call last):
+  File "C:\Users\<user>\Documents\revEngFIT3\fit3_sniffer.py", line 271, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\<user>\Documents\revEngFIT3\fit3_sniffer.py", line 265, in main
+    asyncio.run(handler(args))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\<user>\Documents\revEngFIT3\fit3_sniffer.py", line 229, in cmd_listen
+    if client.mtu_size - 3 < len(frame):
+       ^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python314\Lib\site-packages\bleak\__init__.py", line 715, in mtu_size
+    return self._backend.mtu_size
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python314\Lib\site-packages\bleak\backends\winrt\client.py", line 538, in mtu_size
+    assert self._session is not None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+PS C:\Users\<user>\Documents\revEngFIT3>

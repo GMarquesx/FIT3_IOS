@@ -1,0 +1,15 @@
+# python fit3_sniffer.py listen  (the SAP channel refuses without pairing)
+# source: fit3_listen_20261119_173019.jsonl (sanitized: device address, serial, TWID and pairing PIN removed)
+
+[17:30:28] conectado: Galaxy Fit3 (466A) 74:19:0A:XX:XX:XX  MTU=512
+[17:30:28] falha ao inscrever em 00002a05: Could not start notify on 000D: Access Denied
+[17:30:29] inscrito em HR_MEAS (notify)
+[17:30:29] falha ao inscrever em SAP_797A: (5, 'GATT Protocol Error: Insufficient Authentication')
+[17:30:30] inscrito em 4af351bb (indicate,write,read)
+[17:30:30] inscrito em 853bd048 (indicate,write,read)
+[17:30:31] inscrito em 66aeea2f (indicate,write,read)
+[17:30:31] inscrito em 8ac32d3f (notify,write-without-response,write,read)
+[17:30:31] caracteristica de escrita SAP: SAP_63E3 (write-without-response,write)
+[17:30:31] escutando por ate 180 s (Ctrl+C para parar)
+[17:33:31] tempo esgotado, encerrando
+[17:33:31] desconectada
